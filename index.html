@@ -169,6 +169,18 @@ dialog h3{font-size:22px;margin-bottom:10px}dialog p{color:#cfc9ba;font-size:14p
  </div>
 </section>
 
+<section class="scene" id="scene2">
+ <div class="stick">
+  <div class="tag">X13 · reconstrução em 360°</div>
+  <div class="spin" id="spin2" role="img" aria-label="X13 em 360 graus. Role a página ou arraste para girar"></div><div class="hint">Role ou arraste para girar · <i>360°</i></div><div class="prog"><b></b></div>
+  <div class="steps">
+   <div class="step on"><h2>X13</h2><p>Estilo chopper, pneus largos e farol redondo. Gire e veja de todos os lados.</p></div>
+   <div class="step"><h2>Reconstrução ilustrativa</h2><p>Visual reconstruído a partir de fotos do modelo para esta apresentação. Cores e detalhes, confirme na loja.</p></div>
+   <div class="step"><h2>Chame agora</h2><p>Valores e disponibilidade direto com a loja.</p><div class="row" style="margin-top:16px;justify-content:inherit;pointer-events:auto"><a class="btn" data-wa="Olá! Vi a X13 no site da Matriz Motos e quero saber valores e condições." href="#">Perguntar da X13</a></div></div>
+  </div>
+ </div>
+</section>
+
 <section class="pad" id="modelos">
  <div class="wrap">
   <div class="sec-h reveal"><h2>Modelos que a loja trabalha</h2><p>Todos os modelos abaixo aparecem no Instagram da Matriz. Valores e disponibilidade, só direto com a loja.</p></div>
@@ -184,8 +196,8 @@ dialog h3{font-size:22px;margin-bottom:10px}dialog p{color:#cfc9ba;font-size:14p
    <article class="card"><div class="pic"><img src="img/x11.jpg" alt="Frente da X11 com farol redondo" loading="lazy" style="object-position:50% 30%"></div>
     <div class="bd"><h3>X11</h3><ul><li>Farol redondo de LED</li><li>Modelo em destaque nos vídeos da loja</li></ul><div class="pr">Valor: sob consulta</div>
      <a class="btn" data-wa="Olá! Quero saber mais sobre a X11 (vi no site da Matriz Motos)." href="#">Perguntar da X11</a></div></article>
-   <article class="card"><div class="pic big"><div><b>X13</b><span>Modelo</span></div></div>
-    <div class="bd"><h3>X13</h3><ul><li>Visual moderno</li><li>Pensada para o dia a dia</li></ul><div class="pr">Valor: sob consulta</div>
+   <article class="card"><div class="pic"><img src="img/x13/f0.jpg" alt="X13, vista frontal 3/4 (reconstrução)" loading="lazy" style="object-position:50% 45%"></div>
+    <div class="bd"><h3>X13</h3><ul><li>Estilo chopper, pneus largos</li><li>Farol redondo</li><li>Veja o giro 360° acima (reconstrução)</li></ul><div class="pr">Valor: sob consulta</div>
      <a class="btn" data-wa="Olá! Quero saber mais sobre a X13 (vi no site da Matriz Motos)." href="#">Perguntar da X13</a></div></article>
    <article class="card"><div class="pic big"><div><b>T8</b><span>Modelo</span></div></div>
     <div class="bd"><h3>T8</h3><ul><li>Praticidade e estilo no dia a dia</li></ul><div class="pr">Valor: sob consulta</div>
@@ -260,23 +272,24 @@ dialog h3{font-size:22px;margin-bottom:10px}dialog p{color:#cfc9ba;font-size:14p
  var NUM='5521959443344';
  document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- var hd=document.getElementById('hd'),hero=document.getElementById('hero'),sc=document.getElementById('scene'),spin=document.getElementById('spin'),steps=sc.querySelectorAll('.step');
+ var hd=document.getElementById('hd'),hero=document.getElementById('hero');
  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
- var FR=['f0','f1','f2','f3','f4','f5','f6'],imgs=[],tt=0,off=0,N=FR.length;
- FR.forEach(function(f){var im=new Image();im.src='img/spin/'+f+'.jpg';im.alt='';im.decoding='async';spin.appendChild(im);imgs.push(im)});
- function render(){var a=(clamp((tt-.06)/.8,0,1)*(rm?0:1)+off)%1;if(a<0)a+=1;var pos=a*N,i=Math.floor(pos)%N,f=pos-Math.floor(pos),j=(i+1)%N;imgs.forEach(function(m,k){m.style.opacity=k===i?1:k===j?Math.max(0,Math.min(1,(f-.3)/.4)):0});imgs[i].style.zIndex=1;imgs[j].style.zIndex=2;sc.style.setProperty('--p2',clamp(tt,0,1))}
- var dx=null,o0=0;spin.addEventListener('pointerdown',function(e){dx=e.clientX;o0=off;spin.setPointerCapture(e.pointerId);spin.style.cursor='grabbing'});spin.addEventListener('pointermove',function(e){if(dx===null)return;off=o0-(e.clientX-dx)/(spin.clientWidth*1.6);render()});function up(){dx=null;spin.style.cursor='grab'}spin.addEventListener('pointerup',up);spin.addEventListener('pointercancel',up);
+ function mk(sc,spin,dir,FR){
+  var steps=sc.querySelectorAll('.step'),imgs=[],S={tt:0,off:0},N=FR.length;
+  FR.forEach(function(f){var im=new Image();im.src=dir+f+'.jpg';im.alt='';im.decoding='async';spin.appendChild(im);imgs.push(im)});
+  function render(){var a=(clamp((S.tt-.06)/.8,0,1)*(rm?0:1)+S.off)%1;if(a<0)a+=1;var pos=a*N,i=Math.floor(pos)%N,f=pos-Math.floor(pos),j=(i+1)%N;imgs.forEach(function(m,k){m.style.opacity=k===i?1:k===j?Math.max(0,Math.min(1,(f-.3)/.4)):0});imgs[i].style.zIndex=1;imgs[j].style.zIndex=2;sc.style.setProperty('--p2',clamp(S.tt,0,1))}
+  var dx=null,o0=0;spin.addEventListener('pointerdown',function(e){dx=e.clientX;o0=S.off;spin.setPointerCapture(e.pointerId);spin.style.cursor='grabbing'});spin.addEventListener('pointermove',function(e){if(dx===null)return;S.off=o0-(e.clientX-dx)/(spin.clientWidth*1.6);render()});function up(){dx=null;spin.style.cursor='grab'}spin.addEventListener('pointerup',up);spin.addEventListener('pointercancel',up);
+  render();
+  return function(){if(rm)return;var vh=innerHeight,r=sc.getBoundingClientRect(),t=clamp(-r.top/(r.height-vh),0,1);S.tt=t;render();var i=t<.3?0:t<.65?1:2;steps.forEach(function(e,k){e.classList.toggle('on',k===i)})}
+ }
+ var T1=mk(document.getElementById('scene'),document.getElementById('spin'),'img/spin/',['f0','f1','f2','f3','f4','f5','f6']);
+ var T2=mk(document.getElementById('scene2'),document.getElementById('spin2'),'img/x13/',['f0','f1','f2','f3','f4','f5','f6']);
  function tick(){
   var y=scrollY,vh=innerHeight;
   hd.classList.toggle('solid',y>40);
-  if(!rm){
-   hero.style.setProperty('--p',clamp(y/vh,0,1));
-   var r=sc.getBoundingClientRect(),t=clamp(-r.top/(r.height-vh),0,1);
-   tt=t;render();
-   var i=t<.3?0:t<.65?1:2;steps.forEach(function(e,k){e.classList.toggle('on',k===i)});
-  }
+  if(!rm){hero.style.setProperty('--p',clamp(y/vh,0,1));T1();T2()}
  }
- render();var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick()})},{passive:true});addEventListener('resize',tick);tick();
+ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick()})},{passive:true});addEventListener('resize',tick);tick();
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
  document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
  var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{root:null,threshold:.55});
