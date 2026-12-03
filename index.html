@@ -181,6 +181,18 @@ dialog h3{font-size:22px;margin-bottom:10px}dialog p{color:#cfc9ba;font-size:14p
  </div>
 </section>
 
+<section class="scene" id="scene3">
+ <div class="stick">
+  <div class="tag">Veloster · reconstrução 360°</div>
+  <div class="spin" id="spin3" role="img" aria-label="Apollo Veloster em 360 graus. Role a página ou arraste para girar"></div><div class="hint">Role ou arraste para girar · <i>360°</i></div><div class="prog"><b></b></div>
+  <div class="steps">
+   <div class="step on"><h2>Apollo Veloster</h2><p>Design esportivo com baú traseiro. Gire e veja de todos os lados.</p></div>
+   <div class="step"><h2>Reconstrução ilustrativa</h2><p>Visual reconstruído a partir de fotos do modelo para esta apresentação. Cores e detalhes, confirme na loja.</p></div>
+   <div class="step"><h2>Chame agora</h2><p>Valores e disponibilidade direto com a loja.</p><div class="row" style="margin-top:16px;justify-content:inherit;pointer-events:auto"><a class="btn" data-wa="Olá! Vi a Apollo Veloster no site da Matriz Motos e quero saber valores e condições." href="#">Perguntar da Veloster</a></div></div>
+  </div>
+ </div>
+</section>
+
 <section class="pad" id="modelos">
  <div class="wrap">
   <div class="sec-h reveal"><h2>Modelos que a loja trabalha</h2><p>Todos os modelos abaixo aparecem no Instagram da Matriz. Valores e disponibilidade, só direto com a loja.</p></div>
@@ -208,7 +220,7 @@ dialog h3{font-size:22px;margin-bottom:10px}dialog p{color:#cfc9ba;font-size:14p
    <article class="card"><div class="pic big"><div><b>Cytron</b><span>Modelo</span></div></div>
     <div class="bd"><h3>Cytron</h3><ul><li>Visto de perto na loja</li></ul><div class="pr">Valor: sob consulta</div>
      <a class="btn" data-wa="Olá! Quero saber mais sobre a Cytron (vi no site da Matriz Motos)." href="#">Perguntar da Cytron</a></div></article>
-   <article class="card"><div class="pic big"><div><b>Veloster</b><span>Apollo</span></div></div>
+   <article class="card"><div class="pic"><img src="img/velo/f0.jpg" alt="Apollo Veloster, vista frontal 3/4 (reconstrução)" loading="lazy" style="object-position:50% 50%"></div>
     <div class="bd"><h3>Apollo Veloster</h3><ul><li>Design marcante</li></ul><div class="pr">Valor: sob consulta</div>
      <a class="btn" data-wa="Olá! Quero saber mais sobre a Apollo Veloster (vi no site da Matriz Motos)." href="#">Perguntar da Veloster</a></div></article>
   </div>
@@ -283,11 +295,12 @@ dialog h3{font-size:22px;margin-bottom:10px}dialog p{color:#cfc9ba;font-size:14p
   return function(){if(rm)return;var vh=innerHeight,r=sc.getBoundingClientRect(),t=clamp(-r.top/(r.height-vh),0,1);S.tt=t;render();var i=t<.3?0:t<.65?1:2;steps.forEach(function(e,k){e.classList.toggle('on',k===i)})}
  }
  var T1=mk(document.getElementById('scene'),document.getElementById('spin'),'img/spin/',['f0','f1','f2','f3','f4','f5','f6']);
+ var T3=mk(document.getElementById('scene3'),document.getElementById('spin3'),'img/velo/',['f0','f1','f2','f3','f4','f5']);
  var T2=mk(document.getElementById('scene2'),document.getElementById('spin2'),'img/x13/',['f0','f1','f2','f3','f4','f5','f6']);
  function tick(){
   var y=scrollY,vh=innerHeight;
   hd.classList.toggle('solid',y>40);
-  if(!rm){hero.style.setProperty('--p',clamp(y/vh,0,1));T1();T2()}
+  if(!rm){hero.style.setProperty('--p',clamp(y/vh,0,1));T1();T2();T3()}
  }
  var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick()})},{passive:true});addEventListener('resize',tick);tick();
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
