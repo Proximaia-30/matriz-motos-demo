@@ -8,7 +8,7 @@ Diferença visual: noite dourada e preta, com a moto girando sob o dedo em cenas
 
 ## Fontes dos ativos
 - Duact: fotos reais do perfil @matriz_motos (Instagram) e do fabricante. Quadro traseiro 3/4 esquerdo gerado no Flow a partir dessas fotos (reconstrução).
-- X13: https://greenscootereletrica.com.br/modelos/x13 (referência: https://greenscootereletrica.com.br/modelos-de-motos/x13/). Giro reconstruído no Flow.
+- X13: referência https://greenscootereletrica.com.br/modelos-de-motos/x13/. Giro reconstruído no Flow.
 - Apollo Veloster: https://bicicletariadopovo.com.br/produto/apollo-rs-veloster/. Giro reconstruído no Flow.
 - Cliente: reel https://www.instagram.com/p/Dd7qEvdMOWz/ (consentimento além da publicação da loja não comprovado).
 - Preços: "sob consulta".
